@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/nathanramorim/site-map-studio/tags"><img alt="versão" src="https://img.shields.io/github/v/tag/nathanramorim/site-map-studio?label=vers%C3%A3o&color=4f8ef7&labelColor=0d0f14"></a>
+  <a href="#versões"><img alt="versão" src="https://img.shields.io/badge/vers%C3%A3o-0.2.0-4f8ef7?labelColor=0d0f14"></a>
   <img alt="licença" src="https://img.shields.io/badge/licen%C3%A7a-MIT-4f8ef7?labelColor=0d0f14">
   <img alt="Claude" src="https://img.shields.io/badge/Claude-skill-4f8ef7?labelColor=0d0f14">
   <img alt="Claude in Chrome" src="https://img.shields.io/badge/Claude%20in%20Chrome-testado-3ecf8e?labelColor=0d0f14">
