@@ -62,7 +62,7 @@ Tudo vem em blocos pequenos, porque as ferramentas de navegador cortam o retorno
 
 ## Instalar
 
-**claude.ai e app Claude:** baixe `site-map.skill` na página de releases e adicione em Configurações > Skills.
+**claude.ai e app Claude:** baixe [`site-map.skill`](site-map.skill) e adicione em Configurações > Skills.
 
 **Claude Code:**
 
