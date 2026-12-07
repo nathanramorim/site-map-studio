@@ -1,0 +1,19 @@
+{
+ "kicker": "// como a skill ajuda na análise",
+ "titulo": "A skill junta o insumo, o Claude analisa e sugere",
+ "altura": 330,
+ "nota_rodape": "nunca inventa número: o que não aparece vira não visível",
+ "elementos": [
+  {"tipo": "caixa", "id": "pag", "x": 56, "y": 190, "w": 196, "h": 64, "texto": "Página", "estilo": "contorno", "tamanho": 15, "sub": "Instagram, Facebook, site"},
+  {"tipo": "caixa", "id": "res", "x": 300, "y": 190, "w": 196, "h": 64, "texto": "Resumo", "estilo": "pill", "tamanho": 15, "sub": "números e chamadas"},
+  {"tipo": "caixa", "id": "lei", "x": 544, "y": 190, "w": 196, "h": 64, "texto": "Leitura", "estilo": "normal", "tamanho": 15, "sub": "posts, títulos, redes"},
+  {"tipo": "caixa", "id": "che", "x": 788, "y": 190, "w": 196, "h": 64, "texto": "Checklist", "estilo": "normal", "tamanho": 15, "sub": "7 blocos"},
+  {"tipo": "caixa", "id": "ana", "x": 1032, "y": 190, "w": 196, "h": 64, "texto": "Análise", "estilo": "destaque", "tamanho": 15, "sub": "do Claude"},
+  {"tipo": "seta", "de": "pag.dir", "para": "res.esq"},
+  {"tipo": "seta", "de": "res.dir", "para": "lei.esq"},
+  {"tipo": "seta", "de": "lei.dir", "para": "che.esq"},
+  {"tipo": "seta", "de": "che.dir", "para": "ana.esq"},
+  {"tipo": "seta", "pontos": [[642, 190], [642, 130], [398, 130], [398, 188]], "estilo": "fraca"},
+  {"tipo": "texto", "x": 520.0, "y": 122, "texto": "rola e lê de novo", "estilo": "nota"}
+ ]
+}

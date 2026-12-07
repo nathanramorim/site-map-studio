@@ -1,0 +1,24 @@
+{
+ "kicker": "// como a skill navega",
+ "titulo": "Mapa antes do clique: o Claude acha pelo nome, não no escuro",
+ "altura": 350,
+ "nota_rodape": "cada site visitado pode virar um roteiro",
+ "elementos": [
+  {"tipo": "caixa", "x": 328, "y": 156, "w": 472, "h": 134, "texto": "a cada tela", "estilo": "grupo"},
+  {"tipo": "caixa", "id": "ped", "x": 56, "y": 200, "w": 116, "h": 60, "texto": "Pedido", "estilo": "contorno", "tamanho": 15, "sub": "em português"},
+  {"tipo": "caixa", "id": "rot", "x": 206, "y": 200, "w": 116, "h": 60, "texto": "Roteiro", "estilo": "contorno", "tamanho": 15, "sub": "se existir"},
+  {"tipo": "caixa", "id": "map", "x": 356, "y": 200, "w": 116, "h": 60, "texto": "Mapa", "estilo": "pill", "tamanho": 15, "sub": "da página"},
+  {"tipo": "caixa", "id": "ach", "x": 506, "y": 200, "w": 116, "h": 60, "texto": "Acha", "estilo": "normal", "tamanho": 15, "sub": "pelo nome"},
+  {"tipo": "caixa", "id": "cli", "x": 656, "y": 200, "w": 116, "h": 60, "texto": "Clica", "estilo": "normal", "tamanho": 15, "sub": "no lugar certo"},
+  {"tipo": "caixa", "id": "pro", "x": 856, "y": 200, "w": 116, "h": 60, "texto": "Pronto", "estilo": "destaque", "tamanho": 15, "sub": "sem chute"},
+  {"tipo": "caixa", "id": "gua", "x": 1056, "y": 200, "w": 140, "h": 60, "texto": "Guarda", "estilo": "contorno", "tamanho": 15, "sub": "o roteiro"},
+  {"tipo": "seta", "de": "ped.dir", "para": "rot.esq"},
+  {"tipo": "seta", "de": "rot.dir", "para": "map.esq"},
+  {"tipo": "seta", "de": "map.dir", "para": "ach.esq"},
+  {"tipo": "seta", "de": "ach.dir", "para": "cli.esq"},
+  {"tipo": "seta", "de": "cli.dir", "para": "pro.esq"},
+  {"tipo": "seta", "de": "pro.dir", "para": "gua.esq"},
+  {"tipo": "seta", "pontos": [[714, 200], [714, 132], [414, 132], [414, 198]]},
+  {"tipo": "texto", "x": 564.0, "y": 124, "texto": "tela mudou: atualiza o mapa", "estilo": "nota"}
+ ]
+}

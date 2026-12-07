@@ -39,21 +39,11 @@ E serve também para **análise de página**: o mesmo mapa junta números, posts
 
 ## Como funciona
 
-```mermaid
-flowchart LR
-  A[Você pede] --> B{Tem roteiro<br/>do site?}
-  B -- sim --> C[Lê o roteiro]
-  B -- não --> D[Abre a página]
-  C --> D
-  D --> E[Monta o mapa]
-  E --> F[Acha pelo nome]
-  F --> G[Clica no lugar certo]
-  G --> H{Tela mudou?}
-  H -- sim --> I[Atualiza o mapa]
-  I --> F
-  H -- não --> J[Pronto]
-  J --> K[Guarda o roteiro]
-```
+<p align="center"><img src="docs/diagramas/navegacao.svg" alt="Pedido, roteiro, mapa da página, acha pelo nome, clica no lugar certo, pronto, guarda o roteiro" width="100%"></p>
+
+<p align="center"><img src="docs/diagramas/analise.svg" alt="Página, resumo, leitura, checklist e análise do Claude" width="100%"></p>
+
+<sub>Diagramas feitos com o <a href="https://github.com/nathanramorim/diagram-studio">diagram-studio</a>.</sub>
 
 ## Exemplos
 
@@ -190,9 +180,11 @@ Quer adicionar um site? Copie [`_modelo.md`](site-map/playbooks/_modelo.md), pre
 ---
 
 <p align="center">
-  <a href="https://www.linkedin.com/in/nathanramorim"><img src="docs/img/avatar.jpg" width="64" alt="Nathan Amorim"></a><br>
-  <b>Feito por <a href="https://nathanramorim.github.io">Nathan Amorim</a></b><br>
-  <sub>Arquiteto de Soluções e Tech Lead · parte da linha <b>studio</b>:
+  <a href="https://nathanramorim.github.io"><img src="docs/img/rodape.png" alt="Gostou? Deixe uma estrela e mande o seu roteiro. Feito por Nathan Amorim, arquiteto de soluções." width="100%"></a>
+</p>
+
+<p align="center">
+  <sub>Parte da linha <b>studio</b>:
   <a href="https://github.com/nathanramorim/readme-studio">readme-studio</a> ·
   <a href="https://github.com/nathanramorim/diagram-studio">diagram-studio</a> ·
   <a href="https://github.com/nathanramorim/reel-studio">reel-studio</a></sub>
