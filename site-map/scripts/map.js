@@ -177,7 +177,7 @@
       .map((h) => `${h.tagName.toLowerCase()} ${clean(h.innerText)}`)
       .filter((s) => s.length > 3);
 
-    // posts e cards: artigos ou blocos repetidos com texto
+    // posts: artigos (Facebook, blogs, LinkedIn) ...
     const postEls = [...document.querySelectorAll('article,[role="article"]')].filter(visible);
     const posts = postEls.slice(0, 30).map((p) => {
       const t = (p.innerText || "").replace(/\s+/g, " ").trim();
@@ -185,6 +185,18 @@
       const time = (p.querySelector("time,abbr") || {}).textContent || "";
       return `${clean(time) || "?"} | ${t.slice(0, 140)}${nums ? " | " + nums : ""}`;
     });
+    // ... e cartões de mídia (grade do Instagram, vídeos, galerias): link com imagem
+    // cujo texto alternativo costuma trazer data e legenda
+    const MEDIA = /\/(p|reel|reels|tv|posts|videos|watch|status|photo|shorts)\//i;
+    const tipo = (href) =>
+      /reel|shorts/i.test(href) ? "reel" : /video|watch|tv/i.test(href) ? "video" : "post";
+    [...document.querySelectorAll("a[href]")]
+      .filter((a) => MEDIA.test(a.getAttribute("href")) && a.querySelector("img") && visible(a))
+      .slice(0, 30)
+      .forEach((a) => {
+        const alt = (a.querySelector("img").alt || "").replace(/\s+/g, " ").trim();
+        if (alt) posts.push(`${tipo(a.getAttribute("href"))} | ${alt.slice(0, 160)}`);
+      });
 
     const blocks = [...document.querySelectorAll("main p, article p, section p, p, li")]
       .filter(visible)
@@ -230,8 +242,8 @@
       `titulo: ${clean(document.title)}`,
       `elementos: ${d.items.length} em ${state.pages.length} paginas | rotas: ${d.routes.length} em ${state.routePages.length} paginas`,
       `secoes: ${d.headings.slice(0, 8).join(" ; ")}`,
-      `formato: indice|papel|rotulo|seletor|flags (off=desabilitado, fora=fora da tela, oculto)`,
-      `use __siteMap.page(0), .find("texto"), .routes(0), .locate(i)`,
+      `formato: indice|papel|rotulo|seletor|flags (off: desabilitado, fora: fora da tela, oculto: campo de arquivo)`,
+      `use __siteMap.find("texto"), .routes(0), .open("/rota/"), .locate(i), .content()`,
     ].join("\n");
   };
 
@@ -254,9 +266,19 @@
       if (!it || !it.el.isConnected) return "elemento sumiu, rode __siteMap.refresh()";
       it.el.scrollIntoView({ block: "center" });
       const r = it.el.getBoundingClientRect();
-      return `${i}|${it.label}|x=${Math.round(r.left + r.width / 2)} y=${Math.round(r.top + r.height / 2)}|janela ${innerWidth}x${innerHeight}`;
+      return `${i}|${it.label}|x ${Math.round(r.left + r.width / 2)} y ${Math.round(r.top + r.height / 2)}|janela ${innerWidth} por ${innerHeight}`;
     },
     el: (i) => state.data.items[i] && state.data.items[i].el,
+    // vai para uma rota interna clicando no link da própria página: em sites de
+    // página única (Instagram, Facebook, LinkedIn) não recarrega e o mapa continua vivo
+    open: (path) => {
+      const a = [...document.querySelectorAll("a[href]")].find(
+        (x) => x.href.startsWith(location.origin) && x.href.slice(location.origin.length).split("?")[0] === path
+      );
+      if (!a) return `rota ${path} nao tem link nesta pagina; use a navegacao do navegador e envie o script de novo`;
+      a.click();
+      return `abrindo ${path}; espere carregar e chame __siteMap.refresh()`;
+    },
     // modo conteúdo
     content: () => { state.content = buildContent(); return state.content.resumo; },
     outline: (n = 0) => contentPart("headings", n),

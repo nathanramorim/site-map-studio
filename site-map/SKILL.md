@@ -18,8 +18,9 @@ Tudo roda com a ferramenta de JavaScript do navegador que estiver disponível (`
    - Ou chame `__siteMap.locate(i)`: rola até o elemento e devolve o centro em pixels da janela. Converta para o quadro do último screenshot se ele vier em escala.
    - Flags: `off` desabilitado, `fora` fora da tela, `oculto` campo de arquivo escondido (use upload pela referência, nunca clique nele).
 4. **Rotas reais, sem chute.** Antes de digitar uma URL, consulte `__siteMap.routes(0)`. Só navegue para caminhos que aparecem ali ou no roteiro.
-5. **Atualize depois de mudar a tela.** Depois de abrir um modal, trocar de aba ou navegar, chame `__siteMap.refresh()`. Se trocou de URL, envie o script de novo.
-6. **Lista completa só se precisar.** `__siteMap.page(n)` percorre todos os elementos em blocos pequenos. Prefira `find`.
+5. **Mude de tela sem perder o mapa.** Para ir a uma rota interna, prefira `__siteMap.open("/rota/")`: ele clica no link da própria página. Em sites de página única (Instagram, Facebook, LinkedIn, GitHub) a página não recarrega, o mapa continua vivo e você economiza o reenvio do script. Navegar pela barra de endereço recarrega a página e apaga o mapa.
+6. **Atualize depois de mudar a tela.** Depois de `open`, de abrir um modal ou trocar de aba, espere carregar e chame `__siteMap.refresh()`. Se `typeof window.__siteMap` der `undefined`, a página recarregou: envie o script de novo.
+7. **Lista completa só se precisar.** `__siteMap.page(n)` percorre todos os elementos em blocos pequenos. Prefira `find`.
 
 ## Fluxo de análise de página
 
@@ -29,7 +30,7 @@ A skill só junta o insumo. A análise e as recomendações são suas.
 2. Role a página duas ou três vezes para carregar mais conteúdo e chame `__siteMap.content()` de novo.
 3. Colete as partes que a análise pedir:
    - `__siteMap.outline(n)`: títulos h1 a h3 em ordem.
-   - `__siteMap.posts(n)`: posts e cards visíveis com data, trecho e números.
+   - `__siteMap.posts(n)`: posts visíveis. Vem de duas fontes: artigos (Facebook, LinkedIn, blogs) com data, trecho e números, e cartões de mídia (grade do Instagram, vídeos) com tipo (post, reel, vídeo) e o texto alternativo, que costuma trazer data e legenda.
    - `__siteMap.text(n)`: blocos de texto da página.
    - `__siteMap.social(n)`: links para redes sociais e WhatsApp.
 4. Tire um screenshot da primeira dobra: a primeira impressão conta na análise.
